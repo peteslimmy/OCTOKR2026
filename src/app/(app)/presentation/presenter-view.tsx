@@ -93,7 +93,7 @@ export function PresenterView({ view, canCorrect, prevHref, nextHref, buName, la
                   ? "border-[color-mix(in_srgb,var(--done-fg)_40%,white)] bg-[color-mix(in_srgb,var(--done-bg)_35%,white)]" : "border-line bg-panel"}`}>
                 <div className="flex flex-col gap-2 border-line p-4 lg:border-r">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="rounded-md border border-line bg-panel px-1.5 py-0.5"><SmartStrip evaluation={g.evaluation} /></span>
+                    <SmartStrip evaluation={g.evaluation} />
                     <GoalStatusBadge status={g.status} pending={g.has_undefined_tasks && view.phase !== "FINAL_LOCKED"} />
                     {g.goal_type === "STRETCH" ? <Badge tone="stretch">Stretch</Badge> : null}
                     {/* codes only, at the top right of the card: the wording of the Sub-KR and of the unit goal is left off (owner) */}
