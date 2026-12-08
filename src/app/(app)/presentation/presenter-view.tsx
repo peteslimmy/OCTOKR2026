@@ -96,15 +96,13 @@ export function PresenterView({ view, canCorrect, prevHref, nextHref, buName, la
                     <span className="rounded-md border border-line bg-panel px-1.5 py-0.5"><SmartStrip evaluation={g.evaluation} /></span>
                     <GoalStatusBadge status={g.status} pending={g.has_undefined_tasks && view.phase !== "FINAL_LOCKED"} />
                     {g.goal_type === "STRETCH" ? <Badge tone="stretch">Stretch</Badge> : null}
+                    {/* codes only, at the top right of the card: the wording of the Sub-KR and of the unit goal is left off (owner) */}
+                    <span className="ml-auto flex flex-wrap items-center gap-2">
+                      {g.sub_key_result ? <span className="inline-block rounded-md border border-line bg-panel px-2 py-0.5 text-xs font-medium">{g.sub_key_result.code}</span> : null}
+                      {g.bu_goal?.code ? <span className="inline-block rounded-md border border-line bg-panel px-2 py-0.5 text-xs font-medium">{`BU-Goal ${g.bu_goal.code.replace(/^BG-/, "")}`}</span> : null}
+                    </span>
                   </div>
                   <h3 className="text-base font-semibold leading-snug">{`Goal ${gi + 1}: ${g.title}`}</h3>
-                  <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-2">
-                    {/* codes only: the wording of the Sub-KR and of the unit goal is left off the card (owner) */}
-                    {g.sub_key_result
-                      ? <span className="inline-block rounded-md border border-line bg-panel px-2 py-0.5 text-xs font-medium">{g.sub_key_result.code}</span>
-                      : <span className="text-xs text-muted">Stretch goal — no Sub-KR</span>}
-                    {g.bu_goal?.code ? <span className="inline-block rounded-md border border-line bg-panel px-2 py-0.5 text-xs font-medium">{`BU-Goal ${g.bu_goal.code.replace(/^BG-/, "")}`}</span> : null}
-                  </div>
                 </div>
                 <ul className="divide-y divide-line self-center">
                   {g.tasks.map((t, ti) => (
