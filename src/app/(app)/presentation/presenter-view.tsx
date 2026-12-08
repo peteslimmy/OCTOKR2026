@@ -106,7 +106,7 @@ export function PresenterView({ view, canCorrect, prevHref, nextHref, buName, la
                 </div>
                 <ul className="divide-y divide-line self-center">
                   {g.tasks.map((t, ti) => (
-                    <li key={t.id} className="flex h-11 items-center justify-between gap-3 px-4 text-base leading-tight">
+                    <li key={t.id} className="flex h-11 items-center justify-between gap-3 px-4 text-[15px] leading-tight">
                       <span className="line-clamp-2" title={stripLeadingNumber(t.description)}><span className="mr-2 font-mono text-sm text-muted tabular-nums">{gi + 1}.{ti + 1}</span>{stripLeadingNumber(t.description)}</span>
                       {correctable && t.status !== "UNDEFINED" ? (
                         <button type="button" onClick={() => setIc(t)} className="shrink-0 rounded-full focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2" title="Click to correct this task's status" aria-label={`Correct status of task ${gi + 1}.${ti + 1}`}><TaskStatusBadge status={t.status} /></button>
