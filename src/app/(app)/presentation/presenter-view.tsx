@@ -98,13 +98,12 @@ export function PresenterView({ view, canCorrect, prevHref, nextHref, buName, la
                     {g.goal_type === "STRETCH" ? <Badge tone="stretch">Stretch</Badge> : null}
                   </div>
                   <h3 className="text-base font-semibold leading-snug">{`Goal ${gi + 1}: ${g.title}`}</h3>
-                  <div className="mt-auto space-y-1 border-t border-line pt-2">
-                    {g.sub_key_result ? (
-                      <>
-                        <p className="inline-block rounded-md border border-line bg-panel px-2 py-0.5 text-xs">{g.sub_key_result.code} {g.sub_key_result.title}</p>
-                      </>
-                    ) : <p className="text-xs text-muted">Stretch goal — no Sub-KR</p>}
-                    {g.bu_goal ? <p className="pt-1 text-[11px] font-semibold uppercase tracking-wide text-muted">BU goal → <span className="font-normal normal-case tracking-normal text-ink">{g.bu_goal.title}</span></p> : null}
+                  <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-line pt-2">
+                    {/* codes only: the wording of the Sub-KR and of the unit goal is left off the card (owner) */}
+                    {g.sub_key_result
+                      ? <span className="inline-block rounded-md border border-line bg-panel px-2 py-0.5 text-xs font-medium">{g.sub_key_result.code}</span>
+                      : <span className="text-xs text-muted">Stretch goal — no Sub-KR</span>}
+                    {g.bu_goal?.code ? <span className="inline-block rounded-md border border-line bg-panel px-2 py-0.5 text-xs font-medium">{`BU-Goal ${g.bu_goal.code.replace(/^BG-/, "")}`}</span> : null}
                   </div>
                 </div>
                 <ul className="divide-y divide-line self-center">

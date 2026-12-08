@@ -157,7 +157,7 @@ export interface ReportView {
 export interface GoalView {
   id: string; title: string; description: string | null; goal_type: "KR_ALIGNED" | "STRETCH"; position: number;
   status: "DONE" | "NOT_DONE"; has_undefined_tasks: boolean;
-  bu_goal?: { id: string; title: string } | null;
+  bu_goal?: { id: string; title: string; code?: string } | null;
   sub_key_result: { id: string; code: string; title: string; kr_code: string; kr_title: string } | null;
   evaluation: { specific_score: number; measurable_score: number; achievable_score: number; relevant_score: number; time_bound_score: number; overall_score: number; warnings: string[]; suggestions: string[]; engine_version: string } | null;
   tasks: { id: string; description: string; status: "UNDEFINED" | "DONE" | "NOT_DONE"; position: number }[];
