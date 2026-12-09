@@ -42,8 +42,8 @@ export default async function PresentationPage({ searchParams }: PageProps<"/pre
   const base = `/presentation?week=${week.id}`;
   const prev = overview[(idx - 1 + overview.length) % overview.length];
   const next = overview[(idx + 1) % overview.length];
-  // the quote has its own tab; it is offered only when there is a quote turn to review or the person can assign one
-  const hasQuoteTab = turns.length > 0 || can(actor, "quote.assign");
+  // the quote has its own tab, always offered to anyone who can open Presentation (a week with no unit chosen shows an empty message there)
+  const hasQuoteTab = true;
   const tab = hasQuoteTab && sp.view === "quote" ? "quote" : "units";
 
   return (
