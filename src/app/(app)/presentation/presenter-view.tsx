@@ -102,7 +102,7 @@ export function PresenterView({ view, canCorrect, prevHref, nextHref, buName, la
                       {g.bu_goal?.code ? <span className="inline-block rounded-md border border-line bg-panel px-2 py-0.5 text-xs font-medium">{`BU-Goal ${g.bu_goal.code.replace(/^BG-/, "")}`}</span> : null}
                     </span>
                   </div>
-                  <h3 className="text-base font-bold leading-snug">{`Goal ${gi + 1}: ${g.title}`}</h3>
+                  <h3 className="text-base font-normal leading-snug"><strong className="font-bold text-brand-700">{`Goal ${gi + 1}:`}</strong> {g.title}</h3>
                 </div>
                 <ul className="divide-y divide-line self-center">
                   {g.tasks.map((t, ti) => (
